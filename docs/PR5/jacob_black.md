@@ -17,3 +17,15 @@ Impact: 2
 Cost: 1 Day
 
 Exposure: 0.5
+
+- Part 4 -
+
+Risk: Given that duplicate accounts can be registered, there is a concern that students won't be able to login to the right account.
+
+- Response word: Mitigate
+- Mitigation: Create a feature that stops users from being able to register with the same username as another account
+- Monitoring: The first time a student has trouble logging in that can be traced to duplicate accounts
+- Management: Ask the user trying to register to use a different username. 
+- Status: Watching
+
+
