@@ -1,69 +1,103 @@
-1. Forgot password
-Given that a student forgets their password, there is a concern that they will be locked out because the page has no way to reset it.
+**R1: Forgot password**
+- Risk (CTC): Given that the page has no password reset, there is a concern that students who forget their password will be locked out.
+- Category: Business
+- P: 0.7
+- Impact: 3
+- Cost (days): 3
+- Exposure: 2.1
+- Response: Mitigate
+- Trigger: A student reports being locked out, or the reset feature isn't working by its due date
+- Owner: Diego Cardenas Pineda
+- Status: Open
 
-Category: Business
-Probability: 0.7
-Impact: 3
-Cost: 3 Days
-Exposure: 2.1
+**R2: Login depends on registration**
+- Risk (CTC): Given that login depends on account registration, there is a concern that login can't be fully tested on time.
+- Category: Project
+- P: 0.5
+- Impact: 3
+- Cost (days): 2
+- Exposure: 1.0
+- Response: Mitigate
+- Trigger: Registration still isn't working (a new account can't be created)
+- Owner: Dylan Fermo
+- Status: Open
 
-2. Login depends on registration
-Given that the login page depends on account registration being finished first, there is a concern that login can't be fully tested on time if that work is late.
+**R3: Duplicate accounts**
+- Risk (CTC): Given that duplicate accounts can be registered, there is a concern that students won't be able to log in to the right account.
+- Category: Technical
+- P: 1.0
+- Impact: 2
+- Cost (days): 1
+- Exposure: 1.0
+- Response: Mitigate
+- Trigger: First login problem traced to duplicate accounts
+- Owner: Jacob Black
+- Status: Watching
 
-Category: Project
-Probability: 0.5
-Impact: 3
-Cost: 2 Days
-Exposure: 1.0
+**R4: Unverified ID**
+- Risk (CTC): Given that a student's ID can't be verified, there is a concern that someone could register with another student's ID.
+- Category: Business
+- P: 1.0
+- Impact: 2
+- Cost (days): 1
+- Exposure: 1.0
+- Response: Mitigate
+- Trigger: A student reports their ID is already taken
+- Owner: Darrin Yun
+- Status: Open
 
-3. Duplicate accounts
-Given that duplicate accounts can be registered, there is a concern that students won't be able to login to the right account.
+---
+**CUTOFF**
 
-Probability: 1
-Impact: 2
-Cost: 1 Day
-Exposure: 1.0
+---
 
-4. Unverified ID
-Given that students provide their ID to login, there is no way to verify that the ID provided belongs to them.
+**R5: Shared computers**
+- Risk (CTC): Given that students may use shared computers, there is a concern that the next person can access their account.
+- Category: Business
+- P: 0.4
+- Impact: 3
+- Cost (days): 2
+- Exposure: 0.8
+- Response: Mitigate
+- Trigger: Session stays active after the browser closes
+- Owner: Diego Cardenas Pineda
+- Status: Open
 
-Probability: 1
-Impact: 2
-Cost: 1 Day
-Exposure: 1.0
+**R6: Wrong-password feedback**
+- Risk (CTC): Given that a wrong password gives no clear feedback, there is a concern that students won't know why they can't log in.
+- Category: Technical
+- P: 0.6
+- Impact: 3
+- Cost (days): 1
+- Exposure: 0.6
+- Response: Mitigate
+- Trigger: A failed login shows no message in testing
+- Owner: Dylan Fermo
+- Status: Open
 
---- cutoff line ---
+**R7: Brute force**
+- Risk (CTC): Given that repeated login attempts aren't detected, there is a concern that someone could brute force an account.
+- Category: Technical
+- P: 0.5
+- Impact: 2
+- Cost (days): 1
+- Exposure: 0.5
+- Response: Mitigate
+- Trigger: Many failed attempts on one account
+- Owner: Jacob Black
+- Status: Open
 
-5. Shared computers
-Given that students may use shared or public computers, there is a concern that the next person will have access to their account if they stay logged in.
+**R8: Insecure ID storage**
+- Risk (CTC): Given that students log in with their ID, there is a concern that a future update may store IDs insecurely.
+- Category: Technical
+- P: 0.1
+- Impact: 1
+- Cost (days): 1
+- Exposure: 0.1
+- Response: Accept
+- Trigger: A change touches how IDs are stored
+- Owner: Jacob Black
+- Status: Open
 
-Category: Business
-Probability: 0.4
-Impact: 3
-Cost: 2 Days
-Exposure: 0.8
 
-6. Wrong-password feedback
-Given that the login page rejects a wrong password without clear feedback, there is a concern that students won't know why they can't log in.
-
-Category: Technical
-Probability: 0.6
-Impact: 3
-Cost: 1 Day
-Exposure: 0.6
-
-7. Brute force
-Given that there is no feature to catch multiple login attempts, there is a concern that a user may be able to brute force into someone else's account.
-
-Probability: 0.5
-Impact: 2
-Cost: 1 Day
-Exposure: 0.5
-
-8. Insecure ID storage
-Given that students are using secure information such as their ID to log in, there is a concern that a future update may cause the IDs to be stored insecurely.
-
-Probability: 0.1
-Impact: 1
-Cost: 1 Day
-Exposure: 0.1
+AI disclosure: Claude helped with the formatting. 
