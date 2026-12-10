@@ -44,7 +44,7 @@
 - Response: Mitigate
 - Trigger: A student reports their ID is already taken
 - Owner: Darrin Yun
-- Status: Open
+- Status: Closed
 
 ---
 **CUTOFF**
