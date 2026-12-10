@@ -19,7 +19,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final majorsList = supabase.from('majorslist').select();
   final classesList = supabase.from('classes').select().order('course-code', ascending: false);
 
-  final redIdController = TextEditingController();
+  final usernameController = TextEditingController();
   final nameController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -30,7 +30,7 @@ class _SignUpPageState extends State<SignUpPage> {
   //TextField error variables
   String? passwordError;
   String? nameError;
-  String? redIdError;
+  String? usernameError;
   String? contactError;
 
   //DropdownMenu errors
@@ -69,17 +69,16 @@ class _SignUpPageState extends State<SignUpPage> {
                 const SizedBox(height: 12),
 
                 TextField(
-                  controller: redIdController,
+                  controller: usernameController,
                   decoration: InputDecoration(
-                    labelText: 'Red ID',
-                    errorText: redIdError,
-                    hintText: 'Input your full RedID'
+                    labelText: 'Username',
+                    errorText: usernameError,
+                    hintText: 'Input your full Username'
                   ),
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.text,
                     inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    PatternInputFormatter(patterns: ['#########']),
-                  ],
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+                    ]
                 ),
                 const SizedBox(height: 12),
 
@@ -88,7 +87,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   obscureText: true,
                   decoration: const InputDecoration(
                     labelText: 'Password',
-                    hintText: 'Enter a password that is 8-30 in length',
+                    hintText: 'Enter a password that is 8-20 in length',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -136,7 +135,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 FutureBuilder(
                   future: majorsList,
                   builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
                         return const CircularProgressIndicator();
                       }
                   
@@ -149,7 +148,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       ),
                     );
                   }
-                    
+
                     final majors = snapshot.data!;
 
                     return DropdownMenu<String>(
@@ -187,7 +186,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 FutureBuilder(
                   future: classesList,
                   builder: (context, snapshot) {
-                   if (snapshot.connectionState == ConnectionState.waiting) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
                       return const CircularProgressIndicator();
                     }
 
@@ -200,7 +199,6 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       );
                     }
-
                     final classes = snapshot.data!;
 
                     return DropdownMenu<String>(
@@ -287,7 +285,6 @@ class _SignUpPageState extends State<SignUpPage> {
                         // Start time
                         Expanded(
                           child: DropdownMenu<TimeOfDay>(
-                            enableFilter: false,
                             expandedInsets: EdgeInsets.zero,
                             hintText: 'Start',
                             dropdownMenuEntries: timeEntries(),
@@ -301,7 +298,6 @@ class _SignUpPageState extends State<SignUpPage> {
                         // End time
                         Expanded(
                           child: DropdownMenu<TimeOfDay>(
-                            enableFilter: false,
                             expandedInsets: EdgeInsets.zero,
                             hintText: 'End',
                             dropdownMenuEntries: timeEntries(),
@@ -348,14 +344,14 @@ class _SignUpPageState extends State<SignUpPage> {
                           }
 
                           //only counts the digits and excludes the "#"s
-                          if(redIdController.text.replaceAll(RegExp(r'\D'), '').length != 9) {
+                          if(usernameController.text.replaceAll(RegExp(r'\D'), '').length != 18) {
                             setState(() {
-                              redIdError = 'Red ID must be 9 characters long';
+                              usernameError = 'Username must be 18 characters long';
                             });
                           }
                           else {
                             setState(() {
-                              redIdError = null;
+                              usernameError = null;
                             });
                           }
 
@@ -365,9 +361,9 @@ class _SignUpPageState extends State<SignUpPage> {
                               passwordError = 'Passwords do not match';
                             });
                           }
-                          else if (passwordController.text.length < 8 || passwordController.text.length > 30) {
+                          else if (passwordController.text.length < 8 || passwordController.text.length > 20) {
                             setState(() {
-                              passwordError = 'Password must be 8-30 characters long';
+                              passwordError = 'Password must be 8-20 characters long';
                             });
                           }
                           else {  
@@ -448,7 +444,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             });
                           }
 
-                          if (nameError != null || passwordError != null || redIdError != null || contactError != null || majorError != null || classError != null || availabilityError != null) {
+                          if (nameError != null || passwordError != null || usernameError != null || contactError != null || majorError != null || classError != null || availabilityError != null) {
                             return;
                           }
 
@@ -464,7 +460,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
                           // Create a student using the form information.
                           Student newStudent = Student(
-                            redIdController.text,
+                            usernameController.text,
                             nameController.text,
                             passwordController.text,
                             selectedMajor!,
