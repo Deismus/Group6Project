@@ -347,16 +347,9 @@ class _SignUpPageState extends State<SignUpPage> {
                           }
 
                           //only counts the digits and excludes the "#"s
-                          if(3 < usernameController.text.replaceAll(RegExp(r'\D'), '').length || usernameController.text.replaceAll(RegExp(r'\D'), '').length > 18) {
-                            setState(() {
-                              usernameError = 'Username must be 3-18 characters long';
-                            });
-                          }
-                          else {
-                            setState(() {
-                              usernameError = null;
-                            });
-                          }
+                          setState(() {
+                            usernameError = validateUsername(usernameController.text);
+                          });
 
 
                           if (passwordController.text != confirmPasswordController.text) {
