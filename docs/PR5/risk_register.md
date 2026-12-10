@@ -20,7 +20,7 @@
 - Response: Mitigate
 - Trigger: Registration still isn't working (a new account can't be created)
 - Owner: Dylan Fermo
-- Status: Open
+- Status: Became an issue
 
 **R3: Duplicate accounts**
 - Risk (CTC): Given that duplicate accounts can be registered, there is a concern that students won't be able to log in to the right account.
@@ -73,7 +73,7 @@
 - Response: Mitigate
 - Trigger: A failed login shows no message in testing
 - Owner: Dylan Fermo
-- Status: Open
+- Status: Became an issue
 
 **R7: Brute force**
 - Risk (CTC): Given that repeated login attempts aren't detected, there is a concern that someone could brute force an account.
