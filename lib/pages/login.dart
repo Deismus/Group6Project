@@ -45,9 +45,8 @@ class _HomePageState extends State<HomePage> {
         setState(() {
           loginError = 'Invalid username or password';
           failedLogins++;
-          if (failedLogins >= 4){
-            onPressed: null;
-            loginError = 'Too many failed attempts! Please try again later';
+          if(failedLogins++ >= 4) {
+            loginError = 'Too many attempts!';
           };
         });
         return;
@@ -98,7 +97,7 @@ class _HomePageState extends State<HomePage> {
             
               ElevatedButton(
                 child: const Text('Log in'),
-                onPressed: _logIn, 
+                onPressed: failedLogins >= 4 ? null : _logIn, 
               ),
 
               const ForgotPasswordLink(),
