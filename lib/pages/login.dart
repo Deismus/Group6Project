@@ -25,7 +25,7 @@ class _HomePageState extends State<HomePage> {
               TextField(
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
-                  labelText: 'RedID',
+                  labelText: 'Username',
                 ),
               ),
               TextField(
