@@ -5,6 +5,7 @@ import 'package:study_buddy_finder/classes/student.dart';
 import 'package:study_buddy_finder/classes/availability.dart';
 import 'package:pattern_input_formatter/pattern_input_formatter.dart';
 import 'package:study_buddy_finder/pages/study_buddy_board.dart';
+import 'package:study_buddy_finder/validation/profile_validation.dart';
 
 final supabase = Supabase.instance.client;
 
