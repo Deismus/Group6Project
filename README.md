@@ -5,6 +5,11 @@
 - Jordan Baugh
 - Kolina Katoanga
 
+- Darrin Yun
+- Dylan Fermo
+- Diego Cardenas
+- Jacob Black
+
 # Study Buddy Finder
 
 ## Project Overview
@@ -14,7 +19,7 @@ Study Buddy Finder is a mobile application designed to help San Diego State Univ
 ## Current Status
 
 - **Profile Creation:** Implemented and connected to Supabase to save student information.
-- **Login:** The Login page has been created, but authentication is not yet implemented.
+- **Login:** The Login page has been updated, and users can create authenticated, but not verified accounts.
 - **Study Buddy Board:** The board has been created and displays sample student profiles. It is not yet connected to real student data.
 - **Meeting Request Management:** Not yet implemented.
 
@@ -77,7 +82,13 @@ Students can enter their information, select their major and course, provide con
 
 ### Log In
 
-Students can enter their Red ID and password on the Login page. Credential verification and authentication still need to be implemented.
+Students can enter their username and password on the Login page. Their data will be authenticated, and stored in the database. Users are able to log in, but not log out. Login and registration abuse has been mostly accounted for. Credential verification still needs to be implemented.
+
+### How To Use The New Feature
+1. Run the program per the installation guide.
+2. Click 'Register'
+3. Fill out fields: Name, Username, Password, Phone Number, Major, Courses, and availability. Then click 'Submit Data'.
+4. Enter your username and password on the main page, then press 'Log in'
 
 ### Browse Study Buddy Board
 
