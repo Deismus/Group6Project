@@ -27,16 +27,18 @@ class _HomePageState extends State<HomePage> {
 
     final hashed = md5.convert(utf8.encode(passwordController.text)).toString();
 
-    try {
-      final rows = await Supabase.instance.client
-          .from('test-users')
-          .select()
-          .eq('username', usernameController.text)
-          .eq('password', hashed);
+       try {
+      final ok = await Supabase.instance.client.rpc(
+        'check_login',
+        params: {
+          'p_username': usernameController.text,
+          'p_password': hashed,
+        },
+      );
 
       if (!mounted) return;
 
-      if (rows.isEmpty) {
+      if (ok != true) {
         setState(() {
           loginError = 'Invalid username or password';
         });
