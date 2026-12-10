@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:study_buddy_finder/pages/study_buddy_board.dart';
 import 'package:study_buddy_finder/validation/profile_validation.dart';
+import 'package:study_buddy_finder/widgets/forgot_password_link.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -92,6 +93,8 @@ class _HomePageState extends State<HomePage> {
                 child: const Text('Log in'),
                 onPressed: _logIn, 
               ),
+
+              const ForgotPasswordLink(),
 
               InkWell(
                 onTap: () {
