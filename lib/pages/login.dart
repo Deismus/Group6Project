@@ -6,6 +6,8 @@ import 'package:crypto/crypto.dart';
 import 'package:study_buddy_finder/pages/study_buddy_board.dart';
 import 'package:study_buddy_finder/validation/profile_validation.dart';
 
+int failedLogins = 0;
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -41,6 +43,11 @@ class _HomePageState extends State<HomePage> {
       if (ok != true) {
         setState(() {
           loginError = 'Invalid username or password';
+          failedLogins++;
+          if (failedLogins >= 4){
+            onPressed: null,
+            loginError = 'Too many failed attempts! Please try again later';
+          };
         });
         return;
       }
