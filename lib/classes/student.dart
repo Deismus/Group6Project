@@ -8,7 +8,7 @@ final supabase = Supabase.instance.client;
 
 class Student {
   String _id = '';
-  String _studentId = '';
+  String _username = '';
   String _name = '';
   String _majorId = '';
   String _password =  '';
@@ -22,10 +22,10 @@ class Student {
   List<MeetingRequest> _meetingRequests = [];
 
   //Default constructor
-  Student(String studentId, String name, String password, String majorId, String courseOfInterest, String contactInfo, bool contactVisibility,
+  Student(String username, String name, String password, String majorId, String courseOfInterest, String contactInfo, bool contactVisibility,
            List<Availability> availability)
   {
-    _studentId = studentId;
+    _username = username;
     _name = name;
     _majorId = majorId;
     _courseOfInterest = courseOfInterest;
@@ -51,7 +51,7 @@ class Student {
     //sends supabase the data regarding student
     await supabase.from('test-users').insert(
       {
-        'redID': _studentId, 
+        'username': _username, 
         'name': _name, 
         'password': _password, 
         'contactInfo': _contactInfo,
