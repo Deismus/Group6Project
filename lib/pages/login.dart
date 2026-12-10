@@ -12,6 +12,49 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 class _HomePageState extends State<HomePage> {
+    final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
+  String? loginError;
+
+  Future<void> _logIn() async {
+    final message = validateLogin(usernameController.text, passwordController.text);
+    if (message != null) {
+      setState(() {
+        loginError = message;
+      });
+      return;
+    }
+
+    final hashed = md5.convert(utf8.encode(passwordController.text)).toString();
+
+    try {
+      final rows = await Supabase.instance.client
+          .from('test-users')
+          .select()
+          .eq('username', usernameController.text)
+          .eq('password', hashed);
+
+      if (!mounted) return;
+
+      if (rows.isEmpty) {
+        setState(() {
+          loginError = 'Invalid username or password';
+        });
+        return;
+      }
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        loginError = 'Could not log in. Please try again.';
+      });
+      return;
+    }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const StudyBuddyBoardPage()),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,14 +70,17 @@ class _HomePageState extends State<HomePage> {
             spacing: 10,
             children: [
               TextField(
+               controller: usernameController,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
                   labelText: 'Username',
                 ),
               ),
               TextField(
+                controller: passwordController,
                   obscureText: true,
                   decoration: InputDecoration(
+                    errorText: loginError,
                     border: OutlineInputBorder(),
                     labelText: 'Password',
                 ),
@@ -42,9 +88,7 @@ class _HomePageState extends State<HomePage> {
             
               ElevatedButton(
                 child: const Text('Log in'),
-                onPressed: () {
-
-                },
+                onPressed: _logIn, 
               ),
 
               InkWell(
