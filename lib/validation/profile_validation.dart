@@ -30,3 +30,7 @@ String? validatePassword(String password) {
 
   return null;
 }
+
+String? validateUsername(String username) => null;
+
+String? validateLogin(String username, String password) => null;
