@@ -5,8 +5,12 @@ Group 7 - Darrin Yun
    https://github.com/Deismus/Group6Project/pull/198
    https://github.com/Deismus/Group6Project/pull/197
    https://github.com/Deismus/Group6Project/pull/195
-5. My Tests: links to your tests, each with the acceptance criterion it checks, and your before and after screenshots embedded
-Test ID: DY-50 - Check if RedID has been replaced with Username where it is appropriate. (I changed the acceptance criterion, because creating accounts with RedID was both unnecessary and a security risk).
+5. My Tests: links to your tests, each with the acceptance criterion it checks, and your before and after screenshots embedded.
+   
+The tests I had to run were UI and information related.
+Acceptance Criterion 4: Users will have a means of contacting admin in the case of account theft or complication.
+
+Test ID: DY-50 - Check if RedID has been replaced with Username where it is appropriate. (I added an acceptance criterion, because creating accounts with RedID was both unnecessary and a security risk).
 Steps: Run the program, check that everywhere that asks for RedID is replaced with Username.
 Expected Result: Registration and login use username instead of RedID.
 Actual Result: Success
@@ -26,7 +30,9 @@ After DY-50: <img width="947" height="599" alt="darrin_yun_test_after2" src="htt
 After DY-51: <img width="953" height="599" alt="darrin_yun_test_after1" src="https://github.com/user-attachments/assets/b7be349d-cf8c-4088-8310-4c2755fee040" />
 
 6. Full Suite: embed your full_suite.png. List any test still failing with a one-line reason.
-7. My Risk: the risk ID, whether the trigger fired, what you did, and its final status
+   <img width="959" height="599" alt="darrin_yun_full_suite" src="https://github.com/user-attachments/assets/784446b5-e8a0-4cc2-8991-3b4faacbee9f" />
+
+8. My Risk: the risk ID, whether the trigger fired, what you did, and its final status
    Risk #196. Risk #4 under PR5/risk_register.md. The risk will only trigger when a user alerts us that their RedId is in use. It is now impossible for that to be the case. It is now closed.
-8. AI disclosure note, if a tool helped you build, test, or debug
+9. AI disclosure note, if a tool helped you build, test, or debug
   No AI.
