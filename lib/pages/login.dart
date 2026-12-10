@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:study_buddy_finder/pages/register.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
+import 'package:study_buddy_finder/pages/study_buddy_board.dart';
+import 'package:study_buddy_finder/validation/profile_validation.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -8,6 +12,51 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 class _HomePageState extends State<HomePage> {
+    final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
+  String? loginError;
+
+  Future<void> _logIn() async {
+    final message = validateLogin(usernameController.text, passwordController.text);
+    if (message != null) {
+      setState(() {
+        loginError = message;
+      });
+      return;
+    }
+
+    final hashed = md5.convert(utf8.encode(passwordController.text)).toString();
+
+       try {
+      final ok = await Supabase.instance.client.rpc(
+        'check_login',
+        params: {
+          'p_username': usernameController.text,
+          'p_password': hashed,
+        },
+      );
+
+      if (!mounted) return;
+
+      if (ok != true) {
+        setState(() {
+          loginError = 'Invalid username or password';
+        });
+        return;
+      }
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        loginError = 'Could not log in. Please try again.';
+      });
+      return;
+    }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const StudyBuddyBoardPage()),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,14 +72,17 @@ class _HomePageState extends State<HomePage> {
             spacing: 10,
             children: [
               TextField(
+               controller: usernameController,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
                   labelText: 'Username',
                 ),
               ),
               TextField(
+                controller: passwordController,
                   obscureText: true,
                   decoration: InputDecoration(
+                    errorText: loginError,
                     border: OutlineInputBorder(),
                     labelText: 'Password',
                 ),
@@ -38,9 +90,7 @@ class _HomePageState extends State<HomePage> {
             
               ElevatedButton(
                 child: const Text('Log in'),
-                onPressed: () {
-
-                },
+                onPressed: _logIn, 
               ),
 
               InkWell(
