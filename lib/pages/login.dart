@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:study_buddy_finder/pages/register.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
+import 'package:study_buddy_finder/pages/study_buddy_board.dart';
+import 'package:study_buddy_finder/validation/profile_validation.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
