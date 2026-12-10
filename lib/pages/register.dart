@@ -87,7 +87,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   obscureText: true,
                   decoration: const InputDecoration(
                     labelText: 'Password',
-                    hintText: 'Enter a password that is 8-20 in length',
+                    hintText: 'Enter a password that is 8-30 in length',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -285,6 +285,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         // Start time
                         Expanded(
                           child: DropdownMenu<TimeOfDay>(
+                            enableFilter: false,
                             expandedInsets: EdgeInsets.zero,
                             hintText: 'Start',
                             dropdownMenuEntries: timeEntries(),
@@ -298,6 +299,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         // End time
                         Expanded(
                           child: DropdownMenu<TimeOfDay>(
+                            enableFilter: false,
                             expandedInsets: EdgeInsets.zero,
                             hintText: 'End',
                             dropdownMenuEntries: timeEntries(),
@@ -361,9 +363,9 @@ class _SignUpPageState extends State<SignUpPage> {
                               passwordError = 'Passwords do not match';
                             });
                           }
-                          else if (passwordController.text.length < 8 || passwordController.text.length > 20) {
+                          else if (passwordController.text.length < 8 || passwordController.text.length > 30) {
                             setState(() {
-                              passwordError = 'Password must be 8-20 characters long';
+                              passwordError = 'Password must be 8-30 characters long';
                             });
                           }
                           else {  
