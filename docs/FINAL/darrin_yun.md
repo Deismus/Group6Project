@@ -8,6 +8,7 @@ Group 7 - Darrin Yun
 5. My Tests: links to your tests, each with the acceptance criterion it checks, and your before and after screenshots embedded.
    
 The tests I had to run were UI and information related.
+Acceptance Criterion 4: Users will have a means of contacting admin in the case of account theft or complication.
 
 Test ID: DY-50 - Check if RedID has been replaced with Username where it is appropriate. (I added an acceptance criterion, because creating accounts with RedID was both unnecessary and a security risk).
 Steps: Run the program, check that everywhere that asks for RedID is replaced with Username.
