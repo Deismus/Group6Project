@@ -64,6 +64,32 @@ class _HomePageState extends State<HomePage> {
         ),
         
       ),
+    //Contact Support
+    bottomNavigationBar: BottomAppBar(
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              'Contact Support: ',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SelectableText(
+              'StudyBuddySupport@gmail.com',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.blue,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
     ); 
   }
 }
