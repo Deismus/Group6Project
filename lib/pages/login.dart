@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> {
         setState(() {
           loginError = 'Invalid username or password';
           failedLogins++;
-          if(failedLogins++ >= 4) {
+          if(failedLogins >= 4) {
             loginError = 'Too many attempts!';
           };
         });
